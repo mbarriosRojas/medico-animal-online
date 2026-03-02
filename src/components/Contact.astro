@@ -1,0 +1,176 @@
+---
+---
+
+<section id="contacto" class="contact">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h2>¿Listo para Cuidar a tu Mascota?</h2>
+        <p class="contact-description">
+          Nuestro equipo de veterinarios certificados está disponible 24/7 para ayudarte. 
+          Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas.
+        </p>
+        <div class="contact-methods">
+          <div class="contact-method">
+            <div class="method-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:contacto@medicoanimal.com">contacto@medicoanimal.com</a>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="method-icon">📱</div>
+            <div>
+              <h4>Teléfono</h4>
+              <a href="tel:+123456789">+1 (234) 567-890</a>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="method-icon">💬</div>
+            <div>
+              <h4>Chat en Vivo</h4>
+              <p>Disponible 24/7</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Nombre Completo</label>
+          <input type="text" id="name" name="name" required placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="phone">Teléfono</label>
+          <input type="tel" id="phone" name="phone" placeholder="+1 234 567 890">
+        </div>
+        <div class="form-group">
+          <label for="pet-type">Tipo de Mascota</label>
+          <select id="pet-type" name="pet-type" required>
+            <option value="">Selecciona...</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="ave">Ave</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Motivo de Consulta</label>
+          <textarea id="message" name="message" rows="4" placeholder="Describe brevemente el motivo de tu consulta..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Solicitar Consulta</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: var(--spacing-2xl) 0;
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .contact-description {
+    font-size: 1.125rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .contact-method {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: start;
+  }
+
+  .method-icon {
+    font-size: 2rem;
+  }
+
+  .contact-method h4 {
+    margin-bottom: 0.25rem;
+    color: var(--text-dark);
+  }
+
+  .contact-method p,
+  .contact-method a {
+    color: var(--text-light);
+    margin: 0;
+  }
+
+  .contact-form {
+    background-color: var(--bg-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+  }
+
+  .btn-full {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .contact {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .contact-wrapper {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+  }
+</style>
