@@ -1,0 +1,125 @@
+---
+const benefits = [
+  {
+    title: "Ahorro de Tiempo",
+    description: "Sin desplazamientos ni salas de espera. Consulta desde donde estés.",
+    stat: "70%"
+  },
+  {
+    title: "Costos Reducidos",
+    description: "Hasta 50% más económico que consultas presenciales tradicionales.",
+    stat: "50%"
+  },
+  {
+    title: "Menos Estrés",
+    description: "Tu mascota se siente más cómoda en su propio hogar.",
+    stat: "95%"
+  },
+  {
+    title: "Acceso Inmediato",
+    description: "Veterinarios disponibles 24/7 para emergencias y consultas urgentes.",
+    stat: "24/7"
+  }
+];
+---
+
+<section id="beneficios" class="benefits">
+  <div class="container">
+    <div class="section-header">
+      <h2>¿Por Qué Elegirnos?</h2>
+      <p>La mejor atención veterinaria con la comodidad que tu mascota merece</p>
+    </div>
+    <div class="benefits-grid">
+      {benefits.map((benefit, index) => (
+        <article class="benefit-card">
+          <div class="benefit-number">{String(index + 1).padStart(2, '0')}</div>
+          <div class="benefit-stat">{benefit.stat}</div>
+          <h3>{benefit.title}</h3>
+          <p>{benefit.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    padding: var(--spacing-2xl) 0;
+    background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .section-header p {
+    font-size: 1.125rem;
+    color: var(--text-light);
+    margin-top: var(--spacing-xs);
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .benefit-card {
+    background-color: var(--bg-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .benefit-number {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    font-size: 6rem;
+    font-weight: 700;
+    color: rgba(37, 99, 235, 0.05);
+    line-height: 1;
+  }
+
+  .benefit-stat {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .benefit-card h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .benefit-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .benefits {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .benefits-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+    }
+  }
+</style>

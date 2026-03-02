@@ -1,0 +1,117 @@
+---
+const services = [
+  {
+    icon: "💬",
+    title: "Consultas en Línea",
+    description: "Videollamadas con veterinarios certificados para diagnósticos y tratamientos en tiempo real."
+  },
+  {
+    icon: "📅",
+    title: "Agenda Flexible",
+    description: "Programa citas según tu disponibilidad. Atención 24/7 para emergencias."
+  },
+  {
+    icon: "💊",
+    title: "Recetas Digitales",
+    description: "Recibe recetas médicas electrónicas directamente en tu correo o app."
+  },
+  {
+    icon: "📊",
+    title: "Historial Médico",
+    description: "Accede al historial completo de tu mascota desde cualquier dispositivo."
+  },
+  {
+    icon: "🔔",
+    title: "Recordatorios",
+    description: "Notificaciones automáticas para vacunas, desparasitación y chequeos."
+  },
+  {
+    icon: "🎓",
+    title: "Asesoría Nutricional",
+    description: "Planes personalizados de alimentación según la edad y necesidades de tu mascota."
+  }
+];
+---
+
+<section id="servicios" class="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>Nuestros Servicios</h2>
+      <p>Todo lo que tu mascota necesita, al alcance de un click</p>
+    </div>
+    <div class="services-grid">
+      {services.map(service => (
+        <article class="service-card">
+          <div class="service-icon">{service.icon}</div>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding: var(--spacing-2xl) 0;
+    background-color: var(--bg-white);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .section-header p {
+    font-size: 1.125rem;
+    color: var(--text-light);
+    margin-top: var(--spacing-xs);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .service-card {
+    background-color: var(--bg-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+  }
+
+  .service-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .service-card h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .service-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .services {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+    }
+  }
+</style>

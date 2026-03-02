@@ -1,0 +1,149 @@
+---
+const steps = [
+  {
+    number: 1,
+    title: "Regístrate",
+    description: "Crea tu cuenta y añade la información de tu mascota en menos de 2 minutos."
+  },
+  {
+    number: 2,
+    title: "Agenda tu Cita",
+    description: "Selecciona el horario que mejor se ajuste a tu disponibilidad."
+  },
+  {
+    number: 3,
+    title: "Consulta Online",
+    description: "Conéctate por videollamada con un veterinario certificado."
+  },
+  {
+    number: 4,
+    title: "Recibe Tratamiento",
+    description: "Obtén diagnóstico, recetas digitales y seguimiento personalizado."
+  }
+];
+---
+
+<section id="como-funciona" class="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <h2>¿Cómo Funciona?</h2>
+      <p>Cuatro pasos simples para cuidar la salud de tu mascota</p>
+    </div>
+    <div class="steps-container">
+      {steps.map((step, index) => (
+        <div class="step">
+          <div class="step-number">{step.number}</div>
+          <div class="step-content">
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+          {index < steps.length - 1 && <div class="step-connector"></div>}
+        </div>
+      ))}
+    </div>
+    <div class="cta-container">
+      <a href="#contacto" class="btn btn-primary">Comienza Ahora</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how-it-works {
+    padding: var(--spacing-2xl) 0;
+    background-color: var(--bg-white);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .section-header p {
+    font-size: 1.125rem;
+    color: var(--text-light);
+    margin-top: var(--spacing-xs);
+  }
+
+  .steps-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .step-number {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .step-content h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-xs);
+    font-size: 1.25rem;
+  }
+
+  .step-content p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .step-connector {
+    position: absolute;
+    top: 40px;
+    left: calc(50% + 40px);
+    width: calc(100% - 80px);
+    height: 2px;
+    background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+  }
+
+  .step:last-child .step-connector {
+    display: none;
+  }
+
+  .cta-container {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-xl);
+  }
+
+  @media (max-width: 1024px) {
+    .steps-container {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-lg);
+    }
+
+    .step-connector {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .how-it-works {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .steps-container {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+  }
+</style>
